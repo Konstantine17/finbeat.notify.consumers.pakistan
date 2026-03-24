@@ -1,0 +1,60 @@
+<Project>
+  <PropertyGroup Label="Packages">
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Infobip.Api.Client" Version="4.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="9.0.9" />
+    <PackageVersion Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
+    <PackageVersion Include="WolverineFx.RabbitMQ" Version="4.11.0" />
+    <PackageVersion Include="Zodt.Utilities.Text.Json" Version="1.0.1" />
+  </ItemGroup>
+  <ItemGroup Label="Template Generation">
+    <PackageVersion Include="Scriban" Version="6.2.1" />
+  </ItemGroup>
+  <ItemGroup Label="Mediator Pattern">
+    <PackageVersion Include="Mediator.Abstractions" Version="3.0.0-preview.65" />
+    <PackageVersion Include="Mediator.SourceGenerator" Version="3.0.0-preview.65" />
+  </ItemGroup>
+  <ItemGroup Label="Object Mapping">
+    <PackageVersion Include="Riok.Mapperly" Version="4.3.0-next.2" />
+  </ItemGroup>
+  <ItemGroup Label="Logging, Tracing and Metrics">
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.12.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.12.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.12.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.12.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Process" Version="1.12.0-beta.1" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.12.0" />
+    <PackageVersion Include="Npgsql.OpenTelemetry" Version="9.0.3" />
+    <PackageVersion Include="Keycloak.AuthServices.OpenTelemetry" Version="1.0.0" />
+    <PackageVersion Include="LMS.Platform.Observability" Version="2.0.1" />
+  </ItemGroup>
+  <ItemGroup Label="Messaging">
+    <PackageVersion Include="WolverineFx" Version="4.11.0" />
+    <PackageVersion Include="WolverineFx.Kafka" Version="4.11.0" />
+    <PackageVersion Include="WolverineFx.PostgreSQL" Version="4.11.0" />
+    <PackageVersion Include="WolverineFx.EntityFrameworkCore" Version="4.11.0" />
+  </ItemGroup>
+  <ItemGroup Label="Testing">
+    <PackageVersion Include="coverlet.collector" Version="6.0.4" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.1" />
+    <PackageVersion Include="Moq" Version="4.20.72" />
+  </ItemGroup>
+  <ItemGroup Label="ExternalService's packages">
+    <PackageVersion Include="FinBeat.Notify.Events" Version="1.2.0" />
+    <PackageVersion Include="FinBeat.Utilities.Kafka.ConnectionStringParser" Version="1.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.11" />
+  </ItemGroup>
+  <ItemGroup Label="Microsoft Graph">
+    <PackageVersion Include="Azure.Identity" Version="1.14.0" />
+    <PackageVersion Include="Microsoft.Graph" Version="5.80.0" />
+  </ItemGroup>
+  <ItemGroup Label="Push notifications">
+    <PackageVersion Include="FirebaseAdmin" Version="3.0.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+        <DockerfileContext>..\..</DockerfileContext>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\FinBeat.Notify.Consumer.Common\FinBeat.Notify.Consumer.Common.csproj" />
+      <ProjectReference Include="..\FinBeat.Notify.Consumer.WebApi\FinBeat.Notify.Consumer.WebApi.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+		<PackageReference Include="Azure.Identity" />
+		<PackageReference Include="Microsoft.Graph" />
+		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
+	</ItemGroup>
+
+	<ItemGroup>
+      <Folder Include="Internal\Generated\WolverineHandlers\" />
+    </ItemGroup>
+
+</Project>

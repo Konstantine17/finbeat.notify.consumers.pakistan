@@ -1,0 +1,29 @@
+<Solution>
+  <Folder Name="/.configs/">
+    <File Path=".gitlab-ci.yml" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="Dockerfile" />
+    <File Path="Dockerfile.email" />
+    <File Path="Dockerfile.push" />
+    <File Path="Dockerfile.sms" />
+    <File Path="Dockerfile.teams-email" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+  </Folder>
+  <Folder Name="/.configs/helm/">
+    <File Path="helm/htz-k8s-dev-values.yml" />
+    <File Path="helm/htz-k8s-pks-tst-values.yml" />
+  </Folder>
+  <Folder Name="/Src/">
+    <Project Path="Src/FinBeat.Notify.Consumer.TeamsEmail/FinBeat.Notify.Consumer.Teams.csproj" Id="16f0dfd2-8b26-4b3c-8f0b-8134247bf47d" />
+    <Project Path="Src/FinBeat.Notify.Consumer.WebApi/FinBeat.Notify.Consumer.WebApi.csproj" />
+    <Project Path="Src\FinBeat.Notify.Consumer.Common\FinBeat.Notify.Consumer.Common.csproj" />
+    <Project Path="Src\FinBeat.Notify.Consumer.Email\FinBeat.Notify.Consumer.Email.csproj" />
+    <Project Path="Src\FinBeat.Notify.Consumer.Push\FinBeat.Notify.Consumer.Push.csproj" />
+    <Project Path="Src\FinBeat.Notify.Consumer.Sms\FinBeat.Notify.Consumer.Sms.csproj" />
+  </Folder>
+  <Folder Name="/Src/.configs/">
+    <File Path="Src\Directory.Build.props" />
+  </Folder>
+</Solution>

@@ -1,0 +1,183 @@
+get-vault-secret:
+  enabled: true
+  vaultAddress: ${VAULT_ADDR}
+  vaultUsername: ${VAULT_LOGIN_DEV}
+  vaultPassword: ${VAULT_PASSWORD_DEV}
+  vaultSecrets:
+    - name: "${HELM_RELEASE_NAME}-app-secrets"
+      secretEngine: ${CI_PROJECT_ROOT_NAMESPACE}
+      refreshInterval: 24h
+      decodingStrategy: None 
+      secrets:
+# формат KEY:VALUE, VALUE - значение секрета из vault
+        ConnectionStrings__NotifyDb: notify/pks-tst:ConnectionStrings__NotifyDb
+        ConnectionStrings__KafkaMessaging: notify/pks-tst:ConnectionString__KafkaMessaging
+        GraphEmail__TenantId: notify/pks-tst:GraphEmail__TenantId
+        GraphEmail__ClientId: notify/pks-tst:GraphEmail__ClientId
+        GraphEmail__ClientSecret: notify/pks-tst:GraphEmail__ClientSecret
+        InfoBip__ApiKey: notify/pks-tst:InfoBip__ApiKey
+        InfoBip__BasePath: notify/pks-tst:InfoBip__BasePath
+        InfoBip__CallbackUrl: notify/pks-tst:InfoBip__CallbackUrl
+        Firebase__ServiceAccountJson: notify/pks-tst:Firebase__ServiceAccountJson
+        TeamsWebhook__Url: notify/pks-tst:TeamsWebhook__Url
+
+
+#
+imageCredentials:
+  registry: ${CI_REGISTRY}
+  username: ${CI_DEPLOY_USER}
+  password: ${CI_DEPLOY_PASSWORD}
+
+apps:
+  webapi:
+    type: Deployment
+    replicas: 1
+    revisionHistoryLimit: "10"
+    annotations:
+      reloader.stakater.com/auto: "true"
+      configmap.reloader.stakater.com/reload: "false"
+    containers:
+      main:
+        image: "${CI_REGISTRY}/${CI_PROJECT_PATH}/${CI_PROJECT_NAME}:${CI_COMMIT_SHORT_SHA}"
+        resources:
+          limits:
+            #  cpu: "1000m"
+            #  memory: "1500Mi"
+          requests:
+            #  cpu: "300m"
+            #  memory: "800Mi"
+        extraEnv:
+          secretNames:
+            - "${HELM_RELEASE_NAME}-app-secrets"
+    tolerations:
+      - effect: NoExecute
+        key: finbeat.app-group
+        operator: Equal
+        value: external-services
+
+  email:
+    type: Deployment
+    replicas: 1
+    revisionHistoryLimit: "10"
+    annotations:
+      reloader.stakater.com/auto: "true"
+      configmap.reloader.stakater.com/reload: "false"
+    containers:
+      main:
+        image: "${CI_REGISTRY}/${CI_PROJECT_PATH}/${CI_PROJECT_NAME}-email:${CI_COMMIT_SHORT_SHA}"
+        resources:
+          limits:
+            #  cpu: "1000m"
+            #  memory: "1500Mi"
+          requests:
+            #  cpu: "300m"
+            #  memory: "800Mi"
+        extraEnv:
+          secretNames:
+            - "${HELM_RELEASE_NAME}-app-secrets"
+    tolerations:
+      - effect: NoExecute
+        key: finbeat.app-group
+        operator: Equal
+        value: external-services
+  push:
+    type: Deployment
+    replicas: 1
+    revisionHistoryLimit: "10"
+    annotations:
+      reloader.stakater.com/auto: "true"
+      configmap.reloader.stakater.com/reload: "false"
+    containers:
+      main:
+        image: "${CI_REGISTRY}/${CI_PROJECT_PATH}/${CI_PROJECT_NAME}-push:${CI_COMMIT_SHORT_SHA}"
+        resources:
+          limits:
+            #  cpu: "1000m"
+            #  memory: "1500Mi"
+          requests:
+            #  cpu: "300m"
+            #  memory: "800Mi"
+        extraEnv:
+          secretNames:
+            - "${HELM_RELEASE_NAME}-app-secrets"
+    tolerations:
+      - effect: NoExecute
+        key: finbeat.app-group
+        operator: Equal
+        value: external-services
+  sms:
+    type: Deployment
+    replicas: 1
+    revisionHistoryLimit: "10"
+    annotations:
+      reloader.stakater.com/auto: "true"
+      configmap.reloader.stakater.com/reload: "false"
+    containers:
+      main:
+        image: "${CI_REGISTRY}/${CI_PROJECT_PATH}/${CI_PROJECT_NAME}-sms:${CI_COMMIT_SHORT_SHA}"
+        resources:
+          limits:
+            #  cpu: "1000m"
+            #  memory: "1500Mi"
+          requests:
+            #  cpu: "300m"
+            #  memory: "800Mi"
+        extraEnv:
+          secretNames:
+            - "${HELM_RELEASE_NAME}-app-secrets"
+    tolerations:
+      - effect: NoExecute
+        key: finbeat.app-group
+        operator: Equal
+        value: external-services
+  teams-email:
+    type: Deployment
+    replicas: 1
+    revisionHistoryLimit: "10"
+    annotations:
+      reloader.stakater.com/auto: "true"
+      configmap.reloader.stakater.com/reload: "false"
+    containers:
+      main:
+        image: "${CI_REGISTRY}/${CI_PROJECT_PATH}/${CI_PROJECT_NAME}-teams-email:${CI_COMMIT_SHORT_SHA}"
+        resources:
+          limits:
+            #  cpu: "1000m"
+            #  memory: "1500Mi"
+          requests:
+            #  cpu: "300m"
+            #  memory: "800Mi"
+        extraEnv:
+          secretNames:
+            - "${HELM_RELEASE_NAME}-app-secrets"
+    tolerations:
+      - effect: NoExecute
+        key: finbeat.app-group
+        operator: Equal
+        value: external-services
+  
+
+
+
+services:
+## should match to deployment name
+  - appName: webapi
+    type: ClusterIP
+    ports:
+# as native service description
+      - port: 8080
+        targetPort: 8080
+        protocol: TCP
+        name: web1
+
+ingresses:
+  webapi:
+    enabled: true
+    tls:
+      enabled: true
+    className: "nginx"
+    url: notify-consumers-webapi-pks-tst.htz-k8s.2pp.dev
+    path: /
+    pathType: Prefix
+    servicePort: 8080
+    serviceType: ClusterIP

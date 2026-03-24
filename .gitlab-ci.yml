@@ -1,0 +1,37 @@
+include:
+  - project: external-services/infrastructure/ci-template
+    ref: main
+    file: common.yml
+  - project: external-services/infrastructure/ci-template
+    ref: main
+    file: build.yml
+  - project: external-services/infrastructure/ci-template
+    ref: main
+    file: deploy.yml
+
+variables:
+  HELM_RELEASE_NAME: notify-consumers
+
+build_docker_email:
+  extends: .build_docker
+  variables:
+    EXTRA_BUILD_IMAGE_SUFFIX: "-email"
+    DOCKERFILE_PATH: Dockerfile.email
+
+build_docker_push:
+  extends: .build_docker
+  variables:
+    EXTRA_BUILD_IMAGE_SUFFIX: "-push"
+    DOCKERFILE_PATH: Dockerfile.push
+
+build_docker_sms:
+  extends: .build_docker
+  variables:
+    EXTRA_BUILD_IMAGE_SUFFIX: "-sms"
+    DOCKERFILE_PATH: Dockerfile.sms
+
+build_docker_teams_email:
+  extends: .build_docker
+  variables:
+    EXTRA_BUILD_IMAGE_SUFFIX: "-teams-email"
+    DOCKERFILE_PATH: Dockerfile.teams-email

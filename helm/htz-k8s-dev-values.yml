@@ -1,0 +1,144 @@
+get-vault-secret:
+  enabled: true
+  vaultAddress: ${VAULT_ADDR}
+  vaultUsername: ${VAULT_LOGIN_DEV}
+  vaultPassword: ${VAULT_PASSWORD_DEV}
+  vaultSecrets:
+    - name: "${HELM_RELEASE_NAME}-app-secrets"
+      secretEngine: ${CI_PROJECT_ROOT_NAMESPACE}
+      refreshInterval: 24h
+      decodingStrategy: None 
+      secrets:
+# формат KEY:VALUE, VALUE - значение секрета из vault
+        ConnectionStrings__NotifyDb: notify/dev:ConnectionStrings__NotifyDb
+        ConnectionStrings__KafkaMessaging: notify/dev:ConnectionString__KafkaMessaging
+        GraphEmail__TenantId: notify/dev:GraphEmail__TenantId
+        GraphEmail__ClientId: notify/dev:GraphEmail__ClientId
+        GraphEmail__ClientSecret: notify/dev:GraphEmail__ClientSecret
+        
+
+#
+imageCredentials:
+  registry: ${CI_REGISTRY}
+  username: ${CI_DEPLOY_USER}
+  password: ${CI_DEPLOY_PASSWORD}
+
+apps:
+  webapi:
+    type: Deployment
+    replicas: 1
+    revisionHistoryLimit: "10"
+    annotations:
+      reloader.stakater.com/auto: "true"
+      configmap.reloader.stakater.com/reload: "false"
+    containers:
+      main:
+        image: "${CI_REGISTRY}/${CI_PROJECT_PATH}/${CI_PROJECT_NAME}:${CI_COMMIT_SHORT_SHA}"
+        resources:
+          limits:
+            #  cpu: "1000m"
+            #  memory: "1500Mi"
+          requests:
+            #  cpu: "300m"
+            #  memory: "800Mi"
+        extraEnv:
+          secretNames:
+            - "${HELM_RELEASE_NAME}-app-secrets"
+    tolerations:
+      - effect: NoExecute
+        key: finbeat.app-group
+        operator: Equal
+        value: external-services
+  email:
+    type: Deployment
+    replicas: 1
+    revisionHistoryLimit: "10"
+    annotations:
+      reloader.stakater.com/auto: "true"
+      configmap.reloader.stakater.com/reload: "false"
+    containers:
+      main:
+        image: "${CI_REGISTRY}/${CI_PROJECT_PATH}/${CI_PROJECT_NAME}-email:${CI_COMMIT_SHORT_SHA}"
+        resources:
+          limits:
+            #  cpu: "1000m"
+            #  memory: "1500Mi"
+          requests:
+            #  cpu: "300m"
+            #  memory: "800Mi"
+        extraEnv:
+          secretNames:
+            - "${HELM_RELEASE_NAME}-app-secrets"
+    tolerations:
+      - effect: NoExecute
+        key: finbeat.app-group
+        operator: Equal
+        value: external-services
+  push:
+    type: Deployment
+    replicas: 1
+    revisionHistoryLimit: "10"
+    annotations:
+      reloader.stakater.com/auto: "true"
+      configmap.reloader.stakater.com/reload: "false"
+    containers:
+      main:
+        image: "${CI_REGISTRY}/${CI_PROJECT_PATH}/${CI_PROJECT_NAME}-push:${CI_COMMIT_SHORT_SHA}"
+        resources:
+          limits:
+            #  cpu: "1000m"
+            #  memory: "1500Mi"
+          requests:
+            #  cpu: "300m"
+            #  memory: "800Mi"
+        extraEnv:
+          secretNames:
+            - "${HELM_RELEASE_NAME}-app-secrets"
+    tolerations:
+      - effect: NoExecute
+        key: finbeat.app-group
+        operator: Equal
+        value: external-services
+  sms:
+    type: Deployment
+    replicas: 1
+    revisionHistoryLimit: "10"
+    annotations:
+      reloader.stakater.com/auto: "true"
+      configmap.reloader.stakater.com/reload: "false"
+    containers:
+      main:
+        image: "${CI_REGISTRY}/${CI_PROJECT_PATH}/${CI_PROJECT_NAME}-sms:${CI_COMMIT_SHORT_SHA}"
+        resources:
+          limits:
+            #  cpu: "1000m"
+            #  memory: "1500Mi"
+          requests:
+            #  cpu: "300m"
+            #  memory: "800Mi"
+        extraEnv:
+          secretNames:
+            - "${HELM_RELEASE_NAME}-app-secrets"
+    tolerations:
+      - effect: NoExecute
+        key: finbeat.app-group
+        operator: Equal
+        value: external-services
+
+
+#configMaps:
+## should match to deployment name
+#  ${HELM_RELEASE_NAME}:
+#    envs:
+#      env: "dev"
+
+#services:
+## should match to deployment name
+#  - appName: ${HELM_RELEASE_NAME}
+#    type: ClusterIP
+#    ports:
+# as native service description
+#      - port: 8080
+#        targetPort: 8080
+#        protocol: TCP
+#        name: web1

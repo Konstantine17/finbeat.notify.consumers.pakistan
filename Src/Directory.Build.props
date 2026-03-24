@@ -1,0 +1,11 @@
+<Project>
+    <Import Project="../Directory.Build.props" />
+    <PropertyGroup>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+        <Configurations>Debug;Release;Development</Configurations>
+        <Platforms>AnyCPU;x64</Platforms>
+    </PropertyGroup>
+    <PropertyGroup>
+        <DefineConstants Condition=" '$(IsWolverineCodegen)' == 'true' ">$(DefineConstants);WOLVERINE_CODEGEN</DefineConstants>
+    </PropertyGroup>
+</Project>

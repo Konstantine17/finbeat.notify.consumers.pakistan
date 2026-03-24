@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "FinBeat.Notify.Consumer.TeamsEmail": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
